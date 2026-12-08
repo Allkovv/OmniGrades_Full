@@ -1,0 +1,6 @@
+**/bin/
+**/obj/
+.vs/
+imports/*.xlsx
+*.user
+.env

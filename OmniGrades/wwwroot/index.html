@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OMNI — Вход</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/auth.js"></script>
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="login-brand"><span class="brand-symbol">O</span><strong>OMNI</strong></div>
+    <h1>Вход в систему</h1>
+    <p class="login-intro">Журнал успеваемости</p>
+    <form id="login-form" autocomplete="off">
+      <label for="username">Логин</label>
+      <input id="username" type="text" placeholder="Введите логин" required autofocus>
+      <label for="password">Пароль</label>
+      <input id="password" type="password" placeholder="Введите пароль" required>
+      <p class="form-error" id="login-error" role="alert" aria-live="polite"></p>
+      <button class="btn primary full" type="submit">Войти <span aria-hidden="true">→</span></button>
+    </form>
+  </main>
+</body>
+</html>

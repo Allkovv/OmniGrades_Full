@@ -1,0 +1,38 @@
+services:
+  database:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: omni_grades
+      POSTGRES_USER: omni
+      POSTGRES_PASSWORD: omni_dev_password
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - omni_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U omni -d omni_grades"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: Host=database;Port=5432;Database=omni_grades;Username=omni;Password=omni_dev_password
+      Curriculum__ExcelPath: /app/imports/curriculum.xlsx
+      Curriculum__RefreshMinutes: 5
+      Curriculum__ApiUrl: ${CURRICULUM_API_URL:-}
+      Curriculum__ApiKey: ${CURRICULUM_API_KEY:-}
+    ports:
+      - "127.0.0.1:5084:8080"
+    volumes:
+      - ./imports:/app/imports:ro
+    depends_on:
+      database:
+        condition: service_healthy
+
+volumes:
+  omni_pgdata:

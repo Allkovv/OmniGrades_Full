@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OMNI — Журнал успеваемости</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="main.html"><span class="brand-symbol">O</span><div><strong>OMNI</strong><small>Успеваемость</small></div></a>
+      <nav class="navigation" aria-label="Разделы">
+        <button type="button" class="nav-item active" data-page="journal"><span class="nav-icon">▤</span> Журнал</button>
+        <button type="button" class="nav-item" data-page="people"><span class="nav-icon">♙</span> Группы и студенты</button>
+        <button type="button" class="nav-item" data-page="subjects"><span class="nav-icon">▦</span> Дисциплины и часы</button>
+        <button type="button" class="nav-item" data-page="exchange"><span class="nav-icon">⇅</span> Импорт</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-chip"><span class="user-avatar">П</span><div><strong>Преподаватель</strong><small>teacher</small></div></div>
+        <button type="button" id="logout" class="logout">Выйти <span>↗</span></button>
+      </div>
+    </aside>
+    <div class="content-shell">
+      <header class="topline"><span>Учебный журнал <span class="slash">/</span> <b id="breadcrumb">Журнал</b></span><select id="global-period" class="field" aria-label="Учебный период"></select></header>
+      <main class="workspace">
+        <div class="page-heading"><div><h1 id="page-title">Журнал оценок</h1><p id="page-description">Оценки, поиск и успеваемость</p></div><div id="page-actions" class="page-actions"></div></div>
+        <section id="page-content" aria-live="polite"></section>
+      </main>
+    </div>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
